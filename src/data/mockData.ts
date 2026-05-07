@@ -1,0 +1,332 @@
+import { AITool, Alert } from "@/src/types";
+
+export const mockAITools: AITool[] = [
+  {
+    id: "tool-1",
+    name: "ChatGPT Enterprise",
+    vendor: "OpenAI",
+    owner: "Sarah Jenkins (IT)",
+    status: "Approved",
+    allowedData: "Confidential Allowed",
+    risk: "Medium",
+    purpose: "General purpose text generation, drafting emails, and summarizing documents.",
+    limitations: "Knowledge cutoff applies. Hallucinations possible on highly technical niche topics.",
+    dataSources: "User prompts and uploaded context documents. Model does not train on Enterprise data.",
+    useCases: ["Drafting marketing copy", "Summarizing meeting notes", "Code review assistance"],
+    deploymentType: "SaaS",
+    lastAudited: "2026-04-15",
+    activeUsers: 1250,
+  },
+  {
+    id: "tool-2",
+    name: "GitHub Copilot",
+    vendor: "Microsoft",
+    owner: "David Chen (Engineering)",
+    status: "Approved",
+    allowedData: "Internal Non-Sensitive",
+    risk: "Low",
+    purpose: "AI pair programmer that provides autocomplete-style suggestions as you code.",
+    limitations: "May suggest outdated or insecure code patterns if not reviewed.",
+    dataSources: "Context from the active file and related files in the IDE.",
+    useCases: ["Writing boilerplate code", "Generating unit tests", "Explaining legacy code"],
+    deploymentType: "SaaS",
+    lastAudited: "2026-05-01",
+    activeUsers: 450,
+  },
+  {
+    id: "tool-3",
+    name: "Claude 3 Opus",
+    vendor: "Anthropic",
+    owner: "Elena Rodriguez (Research)",
+    status: "Under Review",
+    allowedData: "PII Allowed",
+    risk: "High",
+    purpose: "Advanced reasoning for complex research data analysis.",
+    limitations: "Slower response times for large context windows.",
+    dataSources: "Can process up to 200k tokens of uploaded research documents.",
+    useCases: ["Data analysis", "Complex logical reasoning tasks"],
+    deploymentType: "SaaS",
+    lastAudited: "2026-03-20",
+    activeUsers: 45,
+  },
+  {
+    id: "tool-4",
+    name: "Midjourney",
+    vendor: "Midjourney Inc.",
+    owner: "Marcus Thorne (Design)",
+    status: "Banned",
+    allowedData: "Public Data Only",
+    risk: "High",
+    purpose: "AI image generation from text prompts.",
+    limitations: "Copyright and IP clearance issues. Lacks enterprise data controls.",
+    dataSources: "Discord-based prompt inputs.",
+    useCases: ["Concept art generation"],
+    deploymentType: "SaaS",
+    lastAudited: "2026-01-10",
+    activeUsers: 0,
+  },
+  {
+    id: "tool-5",
+    name: "Salesforce Einstein",
+    vendor: "Salesforce",
+    owner: "Priya Patel (Sales)",
+    status: "Approved",
+    allowedData: "PII Allowed",
+    risk: "Low",
+    purpose: "CRM-integrated AI for lead scoring and email generation.",
+    limitations: "Only works with data already integrated into Salesforce.",
+    dataSources: "Salesforce CRM data including customer contacts and deal history.",
+    useCases: ["Lead prioritization", "Automated email outreach"],
+    deploymentType: "SaaS",
+    lastAudited: "2026-04-22",
+    activeUsers: 320,
+  },
+  {
+    id: "tool-6",
+    name: "Gemini Advanced",
+    vendor: "Google",
+    owner: "Alan Turing (Data Science)",
+    status: "Approved",
+    allowedData: "Internal Non-Sensitive",
+    risk: "Medium",
+    purpose: "Multimodal analysis and code generation.",
+    limitations: "Requires Google Workspace enterprise controls to prevent data training.",
+    dataSources: "G-Suite documents and user uploaded datasets.",
+    useCases: ["Spreadsheet macros", "Presentation generation", "Log analysis"],
+    deploymentType: "SaaS",
+    lastAudited: "2026-05-02",
+    activeUsers: 850,
+  },
+  {
+    id: "tool-7",
+    name: "Llama 3 (Self-Hosted)",
+    vendor: "Meta",
+    owner: "DevOps Team",
+    status: "Approved",
+    allowedData: "Confidential Allowed",
+    risk: "Low",
+    purpose: "Internal open-source model deployment for sensitive tasks.",
+    limitations: "High compute costs and latency compared to SaaS APIs.",
+    dataSources: "Strictly internal enterprise databases.",
+    useCases: ["Proprietary code review", "Internal knowledge base search"],
+    deploymentType: "Self-Hosted",
+    lastAudited: "2026-05-05",
+    activeUsers: 120,
+  },
+  {
+    id: "tool-8",
+    name: "GrammarlyGo",
+    vendor: "Grammarly",
+    owner: "Marketing Dept",
+    status: "Under Review",
+    allowedData: "Public Data Only",
+    risk: "Medium",
+    purpose: "Grammar checking and tone adjustment for external communications.",
+    limitations: "Captures everything typed in the browser while active.",
+    dataSources: "Browser inputs and clipboard data.",
+    useCases: ["Blog post review", "Social media copy refinement"],
+    deploymentType: "SaaS",
+    lastAudited: "2026-02-14",
+    activeUsers: 210,
+  },
+  {
+    id: "tool-9",
+    name: "Notion AI",
+    vendor: "Notion",
+    owner: "Product Management",
+    status: "Approved",
+    allowedData: "Internal Non-Sensitive",
+    risk: "Low",
+    purpose: "Brainstorming and document summarization within wikis.",
+    limitations: "Limited reasoning capabilities compared to advanced models.",
+    dataSources: "Notion workspace pages and databases.",
+    useCases: ["PRD drafting", "Sprint retrospect summarization"],
+    deploymentType: "SaaS",
+    lastAudited: "2026-04-28",
+    activeUsers: 600,
+  },
+  {
+    id: "tool-10",
+    name: "DeepL Pro",
+    vendor: "DeepL",
+    owner: "Localization Team",
+    status: "Approved",
+    allowedData: "Confidential Allowed",
+    risk: "Low",
+    purpose: "High accuracy document translation.",
+    limitations: "Does not support highly obscure dialects.",
+    dataSources: "Uploaded documents (PDF/Word) and text fields.",
+    useCases: ["Legal contract translation", "Multi-region product docs"],
+    deploymentType: "API",
+    lastAudited: "2026-04-30",
+    activeUsers: 85,
+  }
+];
+
+export const mockAlerts: Alert[] = [
+  {
+    id: "evt-001",
+    timestamp: new Date(Date.now() - 1000 * 60 * 5).toISOString(), // 5 mins ago
+    user: "j.smith@company.com",
+    action: "Block: Attempted to paste proprietary source code into ChatGPT Free.",
+    status: "Blocked",
+  },
+  {
+    id: "evt-002",
+    timestamp: new Date(Date.now() - 1000 * 60 * 42).toISOString(), // 42 mins ago
+    user: "m.thorne@company.com",
+    action: "Flag: Access attempt to banned URL midjourney.com from corporate network.",
+    status: "Blocked",
+  },
+  {
+    id: "evt-003",
+    timestamp: new Date(Date.now() - 1000 * 60 * 60 * 2.5).toISOString(), // 2.5 hours ago
+    user: "System",
+    action: "Alert: Detected unapproved shadow AI endpoint 'api.unverified-ai.io'.",
+    status: "Flagged",
+  },
+  {
+    id: "evt-004",
+    timestamp: new Date(Date.now() - 1000 * 60 * 60 * 24).toISOString(), // 1 day ago
+    user: "a.lee@company.com",
+    action: "Flag: PII (Credit Card Pattern) detected in prompt to DeepL Translator.",
+    status: "Blocked",
+  },
+  {
+    id: "evt-005",
+    timestamp: new Date(Date.now() - 1000 * 60 * 60 * 26).toISOString(), 
+    user: "System",
+    action: "Alert: Detected mass data exfiltration to unapproved AI service Claude Web.",
+    status: "Flagged",
+  },
+  {
+    id: "evt-006",
+    timestamp: new Date(Date.now() - 1000 * 60 * 60 * 48).toISOString(), 
+    user: "p.patel@company.com",
+    action: "Block: Attempted to upload Q1 Financials spreadsheet to banned tool PDF.ai.",
+    status: "Blocked",
+  },
+  {
+    id: "evt-007",
+    timestamp: new Date(Date.now() - 1000 * 60 * 60 * 52).toISOString(), 
+    user: "d.chen@company.com",
+    action: "Flag: Excessive API calls to Anthropic Claude 3 endpoint. Potential key leak.",
+    status: "Flagged",
+  },
+  {
+    id: "evt-008",
+    timestamp: new Date(Date.now() - 1000 * 60 * 60 * 72).toISOString(), 
+    user: "System",
+    action: "Alert: New unsanctioned AI domain pattern 'ai-novel-gen.io' identified in network logs.",
+    status: "Flagged",
+  },
+  {
+    id: "evt-009",
+    timestamp: new Date(Date.now() - 1000 * 60 * 60 * 96).toISOString(), 
+    user: "s.jenkins@company.com",
+    action: "Block: Prevented sensitive internal URL paste to external ChatGPT instance.",
+    status: "Blocked",
+  }
+];
+
+export const mockShadowTrafficData = [
+  { name: 'Approved AI (ChatGPT Ent, Copilot)', value: 68 },
+  { name: 'Shadow AI (ChatGPT Free, Claude Web)', value: 24 },
+  { name: 'Banned AI Services', value: 8 },
+];
+
+export const mockCostData = [
+  { department: 'Engineering', cost: 12500, tokens: 4.5 },
+  { department: 'Data Science', cost: 15400, tokens: 5.2 },
+  { department: 'Marketing', cost: 8200, tokens: 3.1 },
+  { department: 'Sales', cost: 4100, tokens: 1.8 },
+  { department: 'Legal', cost: 2300, tokens: 0.9 },
+];
+
+export const mockPrompts = [
+  {
+    id: "p1",
+    title: "Secure Summarization",
+    department: "General",
+    description: "Summarize meeting notes without exposing PII.",
+    prompt: "You are a corporate assistant. Summarize the following meeting notes into 3 key takeaways. Do not include any names, email addresses, or specific financial figures mentioned in the text. [Insert Notes Here]"
+  },
+  {
+    id: "p2",
+    title: "Code Review Assistant",
+    department: "Engineering",
+    description: "Review logic without sending proprietary algorithms.",
+    prompt: "Analyze the following isolated function for common security vulnerabilities (e.g., OWASP top 10). Do not attempt to guess the broader application context. [Insert Function]"
+  },
+  {
+    id: "p3",
+    title: "Marketing Copy Draft",
+    department: "Marketing",
+    description: "Generate ad copy using approved public brand guidelines.",
+    prompt: "Using our public brand guidelines, generate 3 friendly and professional LinkedIn posts about our new sustainability initiative. Tone: Optimistic and data-driven."
+  },
+  {
+    id: "p4",
+    title: "Customer Support Response",
+    department: "Support",
+    description: "Draft polite responses without exposing sensitive customer data.",
+    prompt: "Draft a polite and empathetic email to a customer whose shipment is delayed by 3 days. Do not include any PII, tracking numbers, or personal addresses in the generation. Offer a standard 10% discount code."
+  },
+  {
+    id: "p5",
+    title: "Sales Outreach Email",
+    department: "Sales",
+    description: "Create personalized cold outreach templates.",
+    prompt: "Write a short, engaging cold outreach email for a B2B SaaS product targeting CTOs. Focus on time-saving and security benefits. Leave placeholders like [Company Name] and [Recipient Name] for me to fill in manually."
+  },
+  {
+    id: "p6",
+    title: "HR Policy FAQ Generator",
+    department: "Human Resources",
+    description: "Explain standard policies in plain language.",
+    prompt: "Rewrite the following excerpt from our employee handbook regarding the 'Work from Home' policy so it is easy to understand for new hires. Maintain a welcoming but professional tone. [Insert Policy Excerpt]"
+  },
+  {
+    id: "p7",
+    title: "Data Extraction (JSON)",
+    department: "Data Science",
+    description: "Format unstructured data into JSON for downstream processing.",
+    prompt: "Extract the 'Company', 'Industry', and 'Revenue' from the following public press release snippet. Output strictly in JSON format. Do not add any conversational text. [Insert text]"
+  },
+  {
+    id: "p8",
+    title: "Legal Clause Comparison",
+    department: "Legal",
+    description: "Identify differences in standard contract clauses.",
+    prompt: "Compare the following two NDA clauses. Highlight the material differences in obligations and identify any non-standard terms. Assume a business-friendly perspective. [Clause A] [Clause B]"
+  },
+  {
+    id: "p9",
+    title: "RFP Response Outlining",
+    department: "Operations",
+    description: "Create an outline for a Request for Proposal response.",
+    prompt: "Based on the following RFP requirements [Insert Requirements], generate a 5-section response outline. Include bullet points on what domain expertise we should highlight in each section."
+  },
+  {
+    id: "p10",
+    title: "System Architecture Review",
+    department: "Engineering",
+    description: "Evaluate high-level cloud architecture patterns.",
+    prompt: "Review the proposed cloud architecture pattern: [Insert Pattern]. List the potential single points of failure and bottlenecks. Suggest improvements for high availability, ignoring specific proprietary vendor stacks."
+  }
+];
+
+export const mockCompliance = [
+  { tool: "ChatGPT Enterprise", euAiAct: "Compliant", privacyAct: "Compliant", hipaa: "Compliant (with BAA)" },
+  { tool: "GitHub Copilot", euAiAct: "Compliant", privacyAct: "Compliant", hipaa: "N/A" },
+  { tool: "Claude 3 Web (Free)", euAiAct: "Non-Compliant", privacyAct: "High Risk", hipaa: "Non-Compliant" },
+  { tool: "Notion AI", euAiAct: "Compliant", privacyAct: "Review Needed", hipaa: "N/A" },
+  { tool: "Llama 3 (Self-Hosted)", euAiAct: "Compliant", privacyAct: "Compliant", hipaa: "Compliant" },
+  { tool: "Gemini Advanced (Workspace)", euAiAct: "Compliant", privacyAct: "Compliant", hipaa: "Compliant (with BAA)" },
+  { tool: "OpenAI API (GPT-4o)", euAiAct: "Compliant", privacyAct: "Compliant", hipaa: "Compliant (with BAA)" },
+  { tool: "Midjourney V6", euAiAct: "High Risk", privacyAct: "Review Needed", hipaa: "N/A" },
+  { tool: "ChatGPT Free", euAiAct: "Non-Compliant", privacyAct: "High Risk", hipaa: "Non-Compliant" },
+  { tool: "Perplexity AI", euAiAct: "Review Needed", privacyAct: "Review Needed", hipaa: "Non-Compliant" },
+  { tool: "Anthropic API (Claude 3.5)", euAiAct: "Compliant", privacyAct: "Compliant", hipaa: "Compliant (with BAA)" },
+  { tool: "Mistral Large (API)", euAiAct: "Compliant", privacyAct: "Compliant", hipaa: "N/A" },
+];
